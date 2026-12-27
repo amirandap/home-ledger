@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist.prev/
+data/
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-journal
+.DS_Store
+*.log
+.venv/
+__pycache__/
+
+
+# CodeGraph index — local only (committing the .db corrupts it on checkout/branch switch)
+.codegraph/
+/*.sql
+*.sql.gz
+respaldo*

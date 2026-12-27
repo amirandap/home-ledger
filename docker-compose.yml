@@ -1,0 +1,54 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      TRUST_PROXY: "1" # Caddy sits in front
+      DB_ROOT_PASSWORD: "" # the app does not need it
+      PORT: "3001"
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_USER: home_ledger
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_DATABASE: home_ledger
+      ARCHIVOS_DIR: /datos
+    volumes:
+      - documentos:/datos
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: home_ledger
+      MARIADB_USER: home_ledger
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - base:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    command: caddy reverse-proxy --from ${DOMINIO:-localhost} --to app:3001
+    volumes:
+      - certificados:/data
+    depends_on:
+      - app
+
+volumes:
+  base:
+  documentos:
+  certificados:

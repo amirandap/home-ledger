@@ -1,0 +1,22 @@
+-- Categorías iniciales. Los ids coinciden con los valores por defecto de lib/config.js.
+INSERT IGNORE INTO tr_categorias (id, nombre, parent_id, color) VALUES
+  (1, 'Alquiler', NULL, '#6366f1'),
+  (2, 'Transporte', NULL, '#6366f1'),
+  (3, 'Delivery', NULL, '#6366f1'),
+  (4, 'Restaurantes', NULL, '#6366f1'),
+  (5, 'Supermercados', NULL, '#6366f1'),
+  (6, 'Farmacia', NULL, '#6366f1'),
+  (7, 'Compras en línea', NULL, '#6366f1'),
+  (8, 'Servicios', NULL, '#6366f1'),
+  (9, 'Combustible', NULL, '#6366f1'),
+  (10, 'Educación', NULL, '#6366f1'),
+  (11, 'Salud', NULL, '#6366f1'),
+  (12, 'Transferencia', NULL, '#6366f1'),
+  (365, 'Personal', NULL, '#6366f1'),
+  (366, 'Negocio', NULL, '#6366f1'),
+  (906, 'Bancos', NULL, '#6366f1'),
+  (947, 'Impuesto a transferencias', 906, '#6366f1'),
+  (1416, 'Pago Tarjeta', 906, '#6366f1'),
+  (1417, 'Hogar', NULL, '#6366f1'),
+  (1642, 'Suscripciones', NULL, '#6366f1'),
+  (1710, 'Salario', NULL, '#6366f1');

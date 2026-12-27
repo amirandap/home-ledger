@@ -1,0 +1,61 @@
+{
+  "name": "home-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run server\" \"npm run client\"",
+    "client": "vite",
+    "server": "NODE_ENV=${NODE_ENV:-development} node server.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "NODE_ENV=production node server.js",
+    "db:dev": "node scripts/dev/seed.js --schema",
+    "import": "node scripts/import.js",
+    "fetch-rates": "node scripts/fetch-rates.js",
+    "check": "eslint . --max-warnings 0",
+    "test": "node --test test/*.test.js",
+    "validate": "npm run check && npm test && npm run build",
+    "hooks:install": "cp scripts/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit && echo 'pre-commit instalado'",
+    "db:init": "node scripts/init-db.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@radix-ui/react-dialog": "^1.1.23",
+    "@radix-ui/react-dropdown-menu": "^2.1.24",
+    "@radix-ui/react-tooltip": "^1.2.16",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-query": "^5.90.21",
+    "@tanstack/react-table": "^8.21.3",
+    "aws4fetch": "^1.0.20",
+    "clsx": "^2.1.1",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.1",
+    "fast-xml-parser": "^5.10.1",
+    "helmet": "^8.1.0",
+    "lucide-react": "^1.33.0",
+    "multer": "^2.1.1",
+    "mysql2": "^3.22.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.13.2",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.1",
+    "vite": "^8.4.6"
+  },
+  "description": "Home Ledger: finanzas personales sobre estados de cuenta",
+  "engines": {
+    "node": ">=26"
+  },
+  "license": "AGPL-3.0-only"
+}
