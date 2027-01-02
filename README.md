@@ -4,6 +4,21 @@ Self-hosted personal finance app for a single user: how much you have, what you 
 
 React + Vite + Tailwind on the front, Express 5 behind it, MariaDB or MySQL underneath. It was built for banks in the Dominican Republic, and the interface is in Spanish.
 
+![Home screen: how far the money reaches, upcoming payments and account balances](docs/screenshots/inicio.png)
+
+<sub>All screenshots use made-up data.</sub>
+
+## What you can see
+
+- **Home:** until when your money reaches, and your lowest point in the next 30 days.
+- **Transactions, payments and analysis:** where it goes and what is due.
+
+| Transactions | Payments |
+|---|---|
+| ![List of transactions with filters](docs/screenshots/movimientos.png) | ![Agenda of payments and income](docs/screenshots/pagos.png) |
+
+![Monthly income against spending](docs/screenshots/analisis.png)
+
 ## Install with Docker
 
 You need Docker and, to reach it from the internet, a domain pointing to your server.
@@ -33,13 +48,10 @@ Open `https://YOUR_DOMAIN` (with `localhost` the certificate is local and the br
 
 The app does not read PDFs. To upload bank statements, connect [mail-to-data](https://github.com/amirandap/mail-to-data) with `FILE_PARSING_SERVICE_URL` and `FILE_PARSING_SERVICE_API_KEY`. Without it you can enter data by hand and import the Amazon CSV.
 
-## Automatic ingestion (optional)
 
-`POST /parsing-api/email/ingest` receives already-parsed notifications, authenticated with `INGEST_API_KEY`. The contract is in [lib/ingesta/README.md](lib/ingesta/README.md).
+## Optional extras
 
-## AI (optional)
-
-With `ANTHROPIC_API_KEY`, the "Sugerir con IA" button sends transaction descriptions to Anthropic. Without the key nothing is sent.
+Receive bank notifications automatically, or let AI suggest categories: [docs/optional.md](docs/optional.md).
 
 ## Development
 
